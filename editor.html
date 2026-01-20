@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vetri IT Systems - Payslip Editor</title>
+    <style>
+        :root {
+            --primary-purple: #4b3887;
+            --light-green-bg: #f9fdf9;
+            --input-border: #cbd5e0;
+            --text-dark: #1a202c;
+            --text-muted: #718096;
+        }
+
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background-color: var(--light-green-bg);
+            margin: 0;
+            padding: 20px;
+            color: var(--text-dark);
+        }
+
+        /* Nav Header */
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 900px;
+            margin: 0 auto 20px;
+        }
+
+        .brand-logo h1 { color: var(--primary-purple); margin: 0; font-size: 24px; font-weight: 800; }
+        .brand-logo p { margin: 0; font-size: 14px; font-weight: 600; color: #333; }
+
+        .nav-links { display: flex; align-items: center; gap: 20px; }
+        .nav-links a { text-decoration: none; color: var(--primary-purple); font-weight: bold; }
+        
+        .logout-btn {
+            background: var(--primary-purple);
+            color: white !important;
+            padding: 8px 24px;
+            border-radius: 4px;
+            border: none;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        /* Main Container */
+        .main-card {
+            max-width: 850px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+            border: 1px solid #e2e8f0;
+        }
+
+        .center-title { text-align: center; font-weight: 800; margin-bottom: 35px; letter-spacing: 1px; color: #333; }
+
+        /* Document Header Info */
+        .doc-header { display: flex; justify-content: space-between; margin-bottom: 30px; }
+        
+        .logo-area { 
+            width: 85px; 
+            height: 85px; 
+            margin-bottom: 15px;
+        }
+        .logo-area img { 
+            width: 100%; 
+            height: 100%; 
+            object-fit: contain; 
+        }
+
+        .company-header-text { font-weight: 800; font-size: 19px; margin-bottom: 5px; color: #000; }
+        .address-text { font-size: 13.5px; color: var(--text-muted); line-height: 1.5; }
+
+        .month-selector { text-align: right; }
+        .month-selector span { font-size: 12px; color: var(--text-muted); font-weight: 600; }
+        
+        .editable-month {
+            display: block;
+            border: none;
+            background: transparent;
+            font-size: 19px;
+            font-weight: 800;
+            text-align: right;
+            width: 100%;
+            outline: none;
+            text-transform: uppercase;
+            color: #333;
+            margin-top: 5px;
+        }
+
+        /* Form Sections */
+        .section-tag { 
+            color: var(--primary-purple); 
+            font-weight: 800; 
+            font-size: 16px; 
+            margin: 35px 0 15px; 
+            border-bottom: 1.5px solid #f1f5f9;
+            padding-bottom: 8px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px 50px;
+        }
+
+        .input-row { display: flex; align-items: center; }
+        .input-row label { width: 150px; font-size: 14px; font-weight: 600; color: #4a5568; }
+        .input-row input { 
+            flex: 1; 
+            padding: 8px 12px; 
+            border: 1px solid var(--input-border); 
+            border-radius: 5px; 
+            font-size: 14px;
+        }
+
+        /* Tables and Calculations */
+        .table-flex { display: grid; grid-template-columns: 1fr 1fr; gap: 25px; margin-top: 25px; }
+        table { width: 100%; border-collapse: collapse; font-size: 14px; }
+        th { background: #f8fafc; padding: 12px; text-align: left; border-bottom: 2px solid #edf2f7; color: #4a5568; }
+        td { padding: 10px; border-bottom: 1px solid #f1f5f9; }
+        
+        .row-total-bg { background: var(--primary-purple); color: white; font-weight: 700; }
+        
+        .calc-box { 
+            width: 90px; 
+            border: 1px solid transparent; 
+            text-align: right; 
+            font-weight: 700; 
+            background: transparent; 
+            font-size: 14px;
+        }
+        .calc-box:focus { background: white; border-color: #cbd5e0; outline: none; border-radius: 4px; }
+
+        /* Net Payable Area */
+        .net-pay-container {
+            background: #f0fff4;
+            border: 1px solid #c6f6d5;
+            padding: 25px;
+            margin-top: 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-radius: 10px;
+        }
+
+        .net-val {
+            background: var(--primary-purple);
+            color: white;
+            padding: 12px 30px;
+            border-radius: 8px;
+            font-size: 22px;
+            font-weight: 800;
+        }
+
+        .words-line { text-align: right; margin-top: 20px; font-size: 14px; font-weight: 700; color: #333; }
+
+        .btn-wrapper { text-align: center; margin-top: 40px; }
+        .gen-button {
+            background: var(--primary-purple);
+            color: white;
+            padding: 14px 60px;
+            border-radius: 30px;
+            border: none;
+            font-weight: 800;
+            cursor: pointer;
+            font-size: 16px;
+            box-shadow: 0 4px 12px rgba(75, 56, 135, 0.2);
+        }
+    </style>
+</head>
+<body>
+
+    <header class="top-nav">
+        <div class="brand-logo">
+            <h1>VETRI IT SYSTEMS</h1>
+            <p>-Employee Payslip-</p>
+        </div>
+        <div class="nav-links">
+            <a href="editor.html">Generate Payslip</a>
+            <button class="logout-btn" onclick="logout()">Logout</button>
+        </div>
+    </header>
+
+    <div class="main-card">
+        <h3 class="center-title">EMPLOYEE PAYSLIP GENERATOR</h3>
+        
+        <div class="doc-header">
+            <div class="company-side">
+                <div class="logo-area">
+                    <img src="images/VIS LOGO.png" alt="Logo">
+                </div>
+                <div class="company-header-text">VETRI IT SYSTEMS PVT LTD.,</div>
+                <div class="address-text">
+                    Shanthi complex, Second floor,<br>
+                    Surandai, Tenkasi - 627 889<br>
+                    India
+                </div>
+            </div>
+            <div class="month-selector">
+                <span>Payslip for the Month</span>
+                <input type="text" id="mDate" class="save editable-month" value="OCTOBER 2025">
+            </div>
+        </div>
+
+        <div class="section-tag">Employee Pay Summary*</div>
+        <div class="form-grid">
+            <div class="input-row"><label>Employee Name :</label><input type="text" id="name" class="save" placeholder="Enter Name"></div>
+            <div class="input-row"><label>Paid Days :</label><input type="number" id="pdays" class="save" value="26"></div>
+            <div class="input-row"><label>Employee ID :</label><input type="text" id="eid" class="save" value="1122334455"></div>
+            <div class="input-row"><label>Loss of Pay Days :</label><input type="number" id="lop" class="save" value="0"></div>
+            <div class="input-row"><label>Pay Period :</label><input type="text" id="period" class="save" placeholder="Sep 1 - Sep 30"></div>
+            <div class="input-row"><label>Payment Date :</label><input type="text" id="pdate" class="save" value="Oct 1, 2025"></div>
+        </div>
+
+        <div class="section-tag">Income Details*</div>
+        <div class="table-flex">
+            <table>
+                <thead><tr><th>Earnings</th><th style="text-align:right">Amount</th></tr></thead>
+                <tbody>
+                    <tr><td>Basic</td><td style="text-align:right">₹ <input type="number" id="basic" class="save calc-box" value="15000"></td></tr>
+                    <tr><td>Incentive</td><td style="text-align:right">₹ <input type="number" id="inc" class="save calc-box" value="1000"></td></tr>
+                    <tr class="row-total-bg"><td>Gross Earnings</td><td style="text-align:right" id="grossLabel">₹ 16,000</td></tr>
+                </tbody>
+            </table>
+            <table>
+                <thead><tr><th>Deduction</th><th style="text-align:right">Amount</th></tr></thead>
+                <tbody>
+                    <tr><td>Income Tax</td><td style="text-align:right">₹ <input type="number" id="tax" class="save calc-box" value="500"></td></tr>
+                    <tr style="height:37px"><td></td><td></td></tr>
+                    <tr class="row-total-bg"><td>Total Deduction</td><td style="text-align:right" id="deductLabel">₹ 500</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="net-pay-container">
+            <div>
+                <div style="font-weight: 800; font-size: 16px;">TOTAL NET PAYABLE</div>
+                <div style="font-size: 12px; color: var(--text-muted);">Gross Earnings - Total Deduction</div>
+            </div>
+            <div class="net-val" id="netLabel">₹ 15,500</div>
+        </div>
+
+        <div class="words-line">
+            Amount in words : <span id="wordLabel">Indian Rupee Fifteen Thousand Five Hundred Only</span>
+        </div>
+
+        <div class="btn-wrapper">
+            <button class="gen-button" onclick="goToPreview()">Preview Payslip</button>
+        </div>
+    </div>
+
+    <script>
+        const inputs = document.querySelectorAll('.save, .calc-box');
+
+        // Number to Words function for Indian Currency
+        function numberToWords(num) {
+            const a = ['', 'One ', 'Two ', 'Three ', 'Four ', 'Five ', 'Six ', 'Seven ', 'Eight ', 'Nine ', 'Ten ', 'Eleven ', 'Twelve ', 'Thirteen ', 'Fourteen ', 'Fifteen ', 'Sixteen ', 'Seventeen ', 'Eighteen ', 'Nineteen '];
+            const b = ['', '', 'Twenty', 'Thirty', 'Forty', 'Fifty', 'Sixty', 'Seventy', 'Eighty', 'Ninety'];
+            
+            function makeWords(n) {
+                if (n < 20) return a[n];
+                if (n < 100) return b[Math.floor(n / 10)] + ' ' + a[n % 10];
+                if (n < 1000) return a[Math.floor(n / 100)] + ' Hundred ' + makeWords(n % 100);
+                if (n < 100000) return makeWords(Math.floor(n / 1000)) + ' Thousand ' + makeWords(n % 1000);
+                if (n < 10000000) return makeWords(Math.floor(n / 100000)) + ' Lakh ' + makeWords(n % 100000);
+                return makeWords(Math.floor(n / 10000000)) + ' Crore ' + makeWords(n % 10000000);
+            }
+            return makeWords(num);
+        }
+
+        function calculate() {
+            const b = parseFloat(document.getElementById('basic').value) || 0;
+            const i = parseFloat(document.getElementById('inc').value) || 0;
+            const t = parseFloat(document.getElementById('tax').value) || 0;
+
+            const gross = b + i;
+            const net = gross - t;
+
+            document.getElementById('grossLabel').innerText = `₹ ${gross.toLocaleString('en-IN')}`;
+            document.getElementById('deductLabel').innerText = `₹ ${t.toLocaleString('en-IN')}`;
+            document.getElementById('netLabel').innerText = `₹ ${net.toLocaleString('en-IN')}`;
+            
+            const words = numberToWords(net);
+            document.getElementById('wordLabel').innerText = `Indian Rupee ${words} Only`;
+            
+            // Auto-save calculated values
+            localStorage.setItem('grossTotal', gross);
+            localStorage.setItem('taxTotal', t);
+            localStorage.setItem('netTotal', net);
+            localStorage.setItem('netWords', `Indian Rupee ${words} Only`);
+        }
+
+        // Load Data from Local Storage
+        window.addEventListener('load', () => {
+            inputs.forEach(el => {
+                const savedValue = localStorage.getItem(el.id);
+                if (savedValue !== null) el.value = savedValue;
+            });
+            calculate();
+        });
+
+        // Save and Update as you type
+        inputs.forEach(el => {
+            el.addEventListener('input', () => {
+                localStorage.setItem(el.id, el.value);
+                calculate();
+            });
+        });
+
+        function logout() {
+            window.location.href = "index.html";
+        }
+
+        function goToPreview() {
+            // Save all current values one last time
+            inputs.forEach(el => localStorage.setItem(el.id, el.value));
+            window.location.href = "preview.html";
+        }
+    </script>
+</body>
+</html>
